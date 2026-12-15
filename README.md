@@ -23,7 +23,7 @@
 ## الإعداد
 
 1. أنشئ مشروعاً جديداً في [supabase.com](https://supabase.com).
-2. من **SQL Editor** شغّل محتوى `supabase/schema.sql` كاملاً.
+2. من **SQL Editor** شغّل محتوى `supabase/schema.sql` كاملاً، ثم `supabase/migrations/0002_backend_validation.sql` (التحقق على مستوى قاعدة البيانات).
 3. من **Project Settings → API** انسخ:
    - Project URL
    - anon public key

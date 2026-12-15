@@ -129,18 +129,11 @@ $("set-form").onsubmit = async (e) => {
   const exerciseId = $("exercise-select").value;
   if (!exerciseId) return alert("أضف تمريناً أولاً من قسم التمارين.");
 
-  const { count, error: countError } = await sb
-    .from("sets")
-    .select("id", { count: "exact", head: true })
-    .eq("workout_id", currentWorkout.id)
-    .eq("exercise_id", exerciseId);
-  if (countError) return alertError(countError);
-
+  // set_number is assigned by the database trigger (validate_set), so it is not sent.
   const weightValue = $("weight").value;
   const { error } = await sb.from("sets").insert({
     workout_id: currentWorkout.id,
     exercise_id: exerciseId,
-    set_number: (count ?? 0) + 1,
     reps: Number($("reps").value),
     weight: weightValue === "" ? null : Number(weightValue),
   });
